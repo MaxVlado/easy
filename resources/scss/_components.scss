@@ -1,0 +1,107 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.site-header {
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  nav {
+    @include container;
+    padding-top: $header-padding-y;
+    padding-bottom: $header-padding-y;
+    display: flex;
+    gap: 1rem;
+  }
+
+  a {
+    @include link-header;
+  }
+}
+
+.container {
+  @include container;
+  padding-top: $container-padding-y;
+  padding-bottom: $container-padding-y;
+}
+
+.flash {
+  padding: 0.75rem 1rem;
+  border-radius: $radius-md;
+  margin-bottom: 1rem;
+}
+
+.flash-success {
+  @include flash-variant($color-success-bg, $color-success-border);
+}
+
+.flash-error {
+  @include flash-variant($color-error-bg, $color-error-border);
+}
+
+.stack {
+  @include stack;
+  max-width: $form-stack-max-width;
+}
+
+label {
+  @include stack(0.35rem);
+  font-weight: 600;
+}
+
+input {
+  @include input-text;
+}
+
+button {
+  @include button-primary;
+}
+
+.blog-list {
+  &__items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid $color-border;
+    }
+
+    time {
+      display: block;
+      font-size: 0.85rem;
+      color: $color-text-muted;
+      margin-top: 0.25rem;
+    }
+  }
+}
+
+.post-single {
+  &__body {
+    margin-top: 1rem;
+    line-height: 1.65;
+  }
+}
+
+.pagination {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+
+  a {
+    padding: 0.25rem 0.5rem;
+    color: $color-primary;
+    text-decoration: none;
+    border-radius: $radius-sm;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &.is-active {
+      font-weight: 700;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+// Админ-панель — см. docs/blog-admin-architecture.md
+@use 'variables' as *;
+@use 'mixins' as *;
+@use 'admin-layout';
+
+.flash {
+  padding: 0.75rem 1rem;
+  border-radius: $radius-md;
+  margin-bottom: 1rem;
+}
+
+.flash-success {
+  @include flash-variant($color-success-bg, $color-success-border);
+}
+
+.flash-error {
+  @include flash-variant($color-error-bg, $color-error-border);
+}

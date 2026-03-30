@@ -1,0 +1,20 @@
+{
+  "name": "easy",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build:css": "sass resources/scss/main.scss public/css/style.css --style=expanded && sass resources/scss/admin.scss public/css/admin.css --style=expanded",
+    "watch:css": "sass --watch resources/scss/main.scss:public/css/style.css resources/scss/admin.scss:public/css/admin.css --style=expanded",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "sass": "^1.98.0"
+  }
+}

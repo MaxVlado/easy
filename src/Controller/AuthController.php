@@ -42,7 +42,7 @@ class AuthController extends BaseController
         }
 
         Flash::set('success', 'Вы вошли.');
-        $this->redirect('/dashboard');
+        $this->redirect(admin_path('posts'));
     }
 
     public function logout(): void

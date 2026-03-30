@@ -1,0 +1,21 @@
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: $font-sans;
+  line-height: $line-height-base;
+  color: $color-text;
+  background: $color-bg;
+}
+
+code {
+  background: $color-code-bg;
+  padding: 0.1rem 0.35rem;
+  border-radius: $radius-sm;
+}

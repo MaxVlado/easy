@@ -15,8 +15,6 @@ class HomeController extends BaseController
 
     public function dashboard(): void
     {
-        $this->view('pages/dashboard', [
-            'userId' => $_SESSION['user_id'] ?? null,
-        ]);
+        $this->redirect(admin_path('posts'));
     }
 }

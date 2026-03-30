@@ -1,0 +1,62 @@
+@use 'variables' as *;
+
+/// Центрированный контейнер с max-width
+@mixin container {
+  max-width: $container-max-width;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $container-padding-x;
+  padding-right: $container-padding-x;
+}
+
+/// Flex-колонка с зазором
+@mixin stack($gap: $stack-gap) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+/// Ссылка в шапке
+@mixin link-header {
+  color: $color-primary;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/// Кнопка primary (как сейчас на форме входа)
+@mixin button-primary {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: $radius-md;
+  background: $color-primary;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+}
+
+/// Поле ввода
+@mixin input-text {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid $color-border-input;
+  border-radius: $radius-md;
+}
+
+/// Карточка flash
+@mixin flash-variant($bg, $border-color) {
+  background: $bg;
+  border: 1px solid $border-color;
+}
+
+/// Медиа-запрос (min-width)
+@mixin respond-min($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}

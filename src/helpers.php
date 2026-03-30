@@ -15,16 +15,31 @@ function csrf_token(): string
 
 function verify_csrf(): void
 {
-    $token = $_POST['_csrf'] ?? '';
-
-    if (!$token || $token !== ($_SESSION['_csrf'] ?? null)) {
+    if (!csrf_valid()) {
         http_response_code(419);
         (Response::html('CSRF token mismatch', 419))->send();
         exit;
     }
 }
 
+function csrf_valid(): bool
+{
+    $token = $_POST['_csrf'] ?? '';
+
+    return $token !== '' && $token === ($_SESSION['_csrf'] ?? null);
+}
+
 function e(?string $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Базовый путь админки из config/app.php (например `/admin`). */
+function admin_path(string $suffix = ''): string
+{
+    $app = require dirname(__DIR__) . '/config/app.php';
+    $base = trim((string) ($app['admin_path'] ?? 'admin'), '/');
+    $suffix = trim($suffix, '/');
+
+    return $suffix === '' ? '/' . $base : '/' . $base . '/' . $suffix;
 }

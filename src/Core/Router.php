@@ -156,7 +156,21 @@ class Router
             }
 
             if (array_key_exists($name, $params)) {
-                $args[] = $params[$name];
+                $val = $params[$name];
+                if ($type instanceof \ReflectionNamedType && $type->isBuiltin()) {
+                    $tn = $type->getName();
+                    if ($tn === 'int' && is_numeric($val)) {
+                        $args[] = (int) $val;
+                    } elseif ($tn === 'float' && is_numeric($val)) {
+                        $args[] = (float) $val;
+                    } elseif ($tn === 'bool') {
+                        $args[] = filter_var($val, FILTER_VALIDATE_BOOLEAN);
+                    } else {
+                        $args[] = $val;
+                    }
+                } else {
+                    $args[] = $val;
+                }
             } elseif ($param->isDefaultValueAvailable()) {
                 $args[] = $param->getDefaultValue();
             } else {

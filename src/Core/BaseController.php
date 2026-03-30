@@ -11,6 +11,11 @@ class BaseController
         View::render($view, $data);
     }
 
+    protected function adminView(string $view, array $data = []): void
+    {
+        View::render($view, $data, 'layouts/admin');
+    }
+
     protected function redirect(string $url): void
     {
         header('Location: ' . $url);
